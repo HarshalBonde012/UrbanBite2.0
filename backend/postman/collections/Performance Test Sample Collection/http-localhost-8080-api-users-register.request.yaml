@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:8080/api/users/register
+description: ""
+url: http://localhost:8080/api/users/register
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Rahul Patil",
+      "email": "rahul@example.com",
+      "password": "Rahul@123",
+      "phone": "9876543210"
+    }
+order: 2000

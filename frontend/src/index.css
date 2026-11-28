@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #211c19;
+    background: #fbf8f3;
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    scroll-behavior: smooth;
+    overflow-x: hidden
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background: #fbf8f3
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit
+}
+
+img {
+    max-width: 100%
+}
+
+
+/* Order Tracking */
+.order-tracking {
+  margin: 22px 0;
+  padding: 20px;
+  background: #faf8f5;
+  border-radius: 10px;
+}
+
+.order-tracking h4 {
+  margin: 0 0 20px;
+  font-size: 17px;
+}
+
+.tracking-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tracking-step {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  position: relative;
+}
+
+.tracking-indicator {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 9px;
+  border: 2px solid #d5d0c9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 12px;
+  background: white;
+}
+
+.tracking-step.completed .tracking-indicator {
+  background: #527b58;
+  border-color: #527b58;
+  color: white;
+}
+
+.tracking-step.active .tracking-indicator {
+  outline: 3px solid #dce9dc;
+}
+
+.tracking-label strong {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.tracking-label small {
+  display: block;
+  margin-top: 5px;
+  color: #527b58;
+  font-size: 10px;
+}
+
+.order-tracking.cancelled {
+  background: #fff1f0;
+  border: 1px solid #f0ceca;
+}
+
+.order-tracking.cancelled h4 {
+  color: #b42318;
+  margin-bottom: 7px;
+}
+
+.order-tracking.cancelled p {
+  margin: 0;
+  color: #8f3029;
+}
+
+@media (max-width: 600px) {
+  .tracking-steps {
+    gap: 3px;
+  }
+
+  .tracking-label strong {
+    font-size: 9px;
+  }
+
+  .tracking-indicator {
+    width: 25px;
+    height: 25px;
+    font-size: 10px;
+  }
+}
+
+
+/* ================================
+   URBANBITE REVENUE MANAGEMENT
+================================ */
+
+.revenue-section {
+    margin-top: 30px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #eee9e2;
+    border-radius: 18px;
+}
+
+.revenue-section .admin-orders-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.revenue-section .admin-orders-heading h2 {
+    margin: 0 0 7px;
+    color: #242424;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.revenue-section .admin-orders-heading p {
+    margin: 0;
+    color: #888;
+    font-size: 14px;
+}
+
+.revenue-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.revenue-stats article {
+    padding: 24px 20px;
+    background: #faf9f6;
+    border: 1px solid #eeeae3;
+    border-radius: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.revenue-stats article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.revenue-stats article small {
+    display: block;
+    color: #858078;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.revenue-stats article h2 {
+    margin: 15px 0 8px;
+    color: #527b58;
+    font-size: 27px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.revenue-stats article p {
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+}
+
+.revenue-section .admin-refresh {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    background: #527b58;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.revenue-section .admin-refresh:hover {
+    background: #3f6245;
+}
+
+.revenue-section .admin-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+    .revenue-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .revenue-section {
+        padding: 18px;
+    }
+
+    .revenue-section .admin-orders-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .revenue-stats {
+        grid-template-columns: 1fr;
+    }
+}
