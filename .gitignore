@@ -1,10 +1,22 @@
-frontend/node_modules/
-frontend/dist/
-frontend/.env
-frontend/.env.*
-backend/target/
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/target/
+
+# Environment variables and secrets
 .env
 .env.*
+**/.env
+**/.env.*
 !.env.example
-.idea/
+!**/.env.example
+
+# Backend runtime uploads (existing tracked demo images are retained)
+backend/uploads/
+
+# Logs and local tooling
 *.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
