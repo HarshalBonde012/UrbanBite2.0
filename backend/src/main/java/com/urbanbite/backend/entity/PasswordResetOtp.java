@@ -64,6 +64,10 @@ public class PasswordResetOtp {
         return createdAt;
     }
 
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
     public int getAttempts() {
         return attempts;
     }
