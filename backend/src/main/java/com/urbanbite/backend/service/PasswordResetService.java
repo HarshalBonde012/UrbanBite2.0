@@ -8,6 +8,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Optional;
@@ -15,6 +17,7 @@ import java.util.Optional;
 @Service
 public class PasswordResetService {
 
+    private static final Logger log = LoggerFactory.getLogger(PasswordResetService.class);
     private static final int OTP_EXPIRY_MINUTES = 5;
     private static final int MAX_OTP_ATTEMPTS = 5;
     private static final int RESEND_COOLDOWN_SECONDS = 60;
@@ -69,9 +72,8 @@ public class PasswordResetService {
             resendEmailService.sendPasswordResetOtp(email, otp);
         } catch (RuntimeException ex) {
             otpRepository.deleteByEmailIgnoreCase(email);
-            throw new IllegalStateException(
-                "We could not send the reset email. Check Resend configuration and try again."
-            );
+            log.error("Unable to send password reset email through Resend.");
+            return GENERIC_RESPONSE;
         }
 
         return GENERIC_RESPONSE;
