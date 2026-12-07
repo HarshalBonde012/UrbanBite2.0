@@ -2037,3 +2037,51 @@ label {
   margin: 14px 0;
   line-height: 1.6;
 }
+
+
+/* Forgot Password / OTP Reset */
+.forgot-password-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: -5px 0 16px;
+}
+
+.forgot-password-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #9b704c;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.forgot-password-link:hover {
+    color: #6f4a2e;
+    text-decoration: underline;
+}
+
+.forgot-password-link:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.form-success {
+    margin: 4px 0 14px;
+    padding: 10px 12px;
+    background: #edf7ee;
+    border: 1px solid #cfe7d1;
+    color: #286338;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.form-error {
+    margin: 4px 0 14px;
+    padding: 10px 12px;
+    background: #fff1f0;
+    border: 1px solid #f0ceca;
+    color: #a12c25;
+    font-size: 11px;
+    line-height: 1.5;
+}
